@@ -1,0 +1,461 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #0a0a0a;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==================== HOME SCREEN (Google Meet Style) ==================== */
+.home-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d2b2a 0%, #1a4a45 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-screen::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    animation: float 20s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-5%, -5%); }
+}
+
+.hero-section {
+    text-align: center;
+    z-index: 1;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.logo-large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo-large i {
+    font-size: 64px;
+    color: white;
+}
+
+.logo-large span {
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.hero-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+.action-buttons {
+    background: white;
+    border-radius: 48px;
+    padding: 20px 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: #2e7d64;
+    color: white;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    background: #1f5e4a;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: none;
+    border: 2px solid #2e7d64;
+    color: #2e7d64;
+}
+
+.btn-outline:hover {
+    background: #2e7d64;
+    color: white;
+}
+
+.or-text {
+    text-align: center;
+    color: #999;
+    margin: 15px 0;
+    font-size: 14px;
+    position: relative;
+}
+
+.or-text::before,
+.or-text::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: #e0e0e0;
+}
+
+.or-text::before { left: 0; }
+.or-text::after { right: 0; }
+
+.join-input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.join-input-group input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 40px;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 3px;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+.join-input-group input:focus {
+    outline: none;
+    border-color: #2e7d64;
+}
+
+.join-input-group button {
+    width: auto;
+}
+
+.info-text {
+    margin-top: 30px;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ==================== MEETING SCREEN ==================== */
+.call-header {
+    background: #0d2b2a;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.call-info {
+    flex: 1;
+}
+
+.call-info h3 {
+    font-size: 16px;
+    font-weight: 500;
+    font-family: monospace;
+}
+
+.call-info p {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.signal-strength {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.signal-strength.excellent { color: #4ade80; }
+.signal-strength.good { color: #fbbf24; }
+.signal-strength.poor { color: #ef4444; }
+
+.share-link-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.share-link-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+.remote-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.local-video-pip {
+    position: absolute;
+    bottom: 100px;
+    right: 16px;
+    width: 120px;
+    height: 160px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 15;
+    background: #1a1a1a;
+}
+
+.local-video-pip:hover {
+    transform: scale(1.02);
+    border-color: #2e7d64;
+}
+
+.local-video-pip video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pip-controls {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+
+.expand-btn {
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.call-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 16px 24px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px);
+    z-index: 20;
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: 0.2s;
+}
+
+.control-btn i {
+    font-size: 24px;
+    background: #2a3942;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.control-btn:hover {
+    transform: scale(1.05);
+}
+
+.control-btn.end-call i {
+    background: #e94f4f;
+}
+
+.control-btn.mic-off i,
+.control-btn.video-off i {
+    background: #e94f4f;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-size: 14px;
+    z-index: 1000;
+    transition: 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 28px;
+    padding: 40px;
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+}
+
+.loading-modal h3 {
+    margin-top: 20px;
+    color: #2e7d64;
+}
+
+.loading-modal p {
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .logo-large span {
+        font-size: 32px;
+    }
+    
+    .logo-large i {
+        font-size: 44px;
+    }
+    
+    .hero-text {
+        font-size: 14px;
+    }
+    
+    .action-buttons {
+        padding: 20px;
+    }
+    
+    .local-video-pip {
+        width: 100px;
+        height: 133px;
+        bottom: 100px;
+        right: 12px;
+    }
+    
+    .control-btn i {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+    
+    .call-controls {
+        gap: 20px;
+        padding: 12px 20px;
+        bottom: 20px;
+    }
+    
+    .toast {
+        white-space: nowrap;
+        font-size: 12px;
+        bottom: 100px;
+    }
+}
