@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SecureMeet - Private Video Calls</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Landing / Home Screen -->
+        <div id="homeScreen" class="home-screen">
+            <div class="hero-section">
+                <div class="logo-large">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SecureMeet</span>
+                </div>
+                <p class="hero-text">Secure, encrypted video calls for everyone</p>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="newMeetingBtn">
+                        <i class="fas fa-video"></i> New Meeting
+                    </button>
+                    <div class="or-text">or</div>
+                    <div class="join-input-group">
+                        <input type="text" id="meetingCodeInput" placeholder="Enter meeting code" maxlength="8" autocomplete="off">
+                        <button class="btn btn-outline" id="joinMeetingBtn">
+                            <i class="fas fa-sign-in-alt"></i> Join
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="info-text">
+                    <i class="fas fa-lock"></i> Your meeting is secure and encrypted
+                </div>
+            </div>
+        </div>
+
+        <!-- Meeting Screen (Call Screen) -->
+        <div id="meetingScreen" style="display: none;">
+            <!-- Call Header -->
+            <div class="call-header">
+                <button class="back-btn" id="leaveMeetingBtn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="call-info">
+                    <h3 id="meetingCodeDisplay">Meeting: --------</h3>
+                    <p id="callStatus">Connecting...</p>
+                </div>
+                <div class="signal-strength" id="signalStrength">
+                    <i class="fas fa-signal"></i>
+                    <span id="signalValue">0</span>%
+                </div>
+                <button class="share-link-btn" id="copyLinkBtn">
+                    <i class="fas fa-link"></i>
+                </button>
+            </div>
+
+            <!-- Video Container -->
+            <div class="video-container">
+                <video id="remoteVideo" autoplay playsinline class="remote-video"></video>
+                <div class="local-video-pip" id="localPip">
+                    <video id="localVideo" autoplay muted playsinline></video>
+                    <div class="pip-controls">
+                        <button class="expand-btn" id="expandLocalBtn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call Controls -->
+            <div class="call-controls">
+                <button class="control-btn" id="micBtn">
+                    <i class="fas fa-microphone"></i>
+                    <span>Mute</span>
+                </button>
+                <button class="control-btn" id="videoBtn">
+                    <i class="fas fa-video"></i>
+                    <span>Video</span>
+                </button>
+                <button class="control-btn end-call" id="endCallBtn">
+                    <i class="fas fa-phone-slash"></i>
+                    <span>Leave</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Message</div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal" style="display: none;">
+        <div class="modal-content loading-modal">
+            <i class="fas fa-spinner fa-pulse" style="font-size: 48px; color: #2e7d64;"></i>
+            <h3>Connecting to meeting...</h3>
+            <p>Please wait while we connect you</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
